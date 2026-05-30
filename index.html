@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio: El Legado del Sabio Caldas</title>
+    <style>
+        /* ==========================================
+           1. ESTILOS BASE Y CONFIGURACIÓN GENERAL
+           ========================================== */
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background-color: #f4edd9;
+            color: #2b1d11;
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            padding-top: 100px;
+        }
+
+        /* ==========================================
+           2. BARRA DE NAVEGACIÓN SUPERIOR
+           ========================================== */
+        .barra-superior {
+            background-color: #ffffff;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+        }
+
+        .contenedor-nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-ud {
+            max-height: 70px;
+            width: auto;
+            display: block;
+        }
+
+        .menu-apartados {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .menu-apartados li a {
+            text-decoration: none;
+            color: #1b362a;
+            font-weight: bold;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: color 0.2s ease;
+        }
+
+        .menu-apartados li a:hover {
+            color: #b58d53;
+        }
+
+        /* ==========================================
+           3. PORTADA PRINCIPAL (ESTILO VINTAGE)
+           ========================================== */
+        .portada-vintage {
+            background-image: url('fondo-manuscrito.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            border-bottom: 3px solid #bc9c6c;
+        }
+
+        .capa-filtro {
+            background-color: rgba(244, 237, 217, 0.25);
+            padding: 60px 20px;
+        }
+
+        .interfaz-referencia {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .columna-foto {
+            flex: 1;
+            text-align: center;
+        }
+
+        .marco-polaroid {
+            background: #ffffff;
+            padding: 15px 15px 40px 15px;
+            display: inline-block;
+            border-radius: 2px;
+            box-shadow: 3px 10px 25px rgba(0, 0, 0, 0.25);
+            transform: rotate(-3deg);
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .sello-lacre {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 35px;
+            height: 35px;
+            background: #a62424;
+            border-radius: 50%;
+            box-shadow: 1px 3px 6px rgba(0,0,0,0.3);
+            border: 2px dashed rgba(255,255,255,0.2);
+            z-index: 5;
+        }
+
+        .img-personaje {
+            width: 260px;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            border: 1px solid #e2e2e2;
+        }
+
+        .columna-texto {
+            flex: 1.5;
+        }
+
+        .subtitulo-tag {
+            font-size: 0.85rem;
+            color: #b58d53;
+            font-weight: bold;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .titulo-principal {
+            font-size: 2.5rem;
+            color: #1a2e24;
+            margin: 0;
+            font-weight: normal;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .subtitulo-opcional {
+            margin: 5px 0 20px 0;
+            color: #7a6855;
+            font-style: italic;
+            font-size: 1rem;
+        }
+
+        .bloque-cita {
+            font-size: 1.15rem;
+            color: #4a3b2c;
+            font-style: italic;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .acciones-portada {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-referencia {
+            display: inline-block;
+            text-decoration: none;
+            background-color: #d1b47e;
+            color: #ffffff;
+            padding: 10px 22px;
+            font-size: 0.88rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border-radius: 2px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+            transition: all 0.2s ease;
+            text-align: center;
+            min-width: 110px;
+        }
+
+        .btn-referencia:hover {
+            background-color: #1b362a;
+            color: #ffffff;
+        }
+
+        /* ==========================================
+           4. BLOQUES CENTRALES (ESTILO PERGAMINO)
+           ========================================== */
+        .contenedor-pergamino {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 40px;
+            background-image: url('fondo-mapa-puro.jpg');
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .seccion-apartado {
+            margin-bottom: 40px;
+        }
+
+        .pergamino-bloque {
+            background-color: rgba(255, 252, 245, 0.95);
+            padding: 35px;
+            border-radius: 4px;
+            border: 1px solid #dfd5be;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .encabezado-bloque {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .pergamino-bloque h2 {
+            color: #7a2222;
+            margin: 0 0 10px 0;
+            font-size: 1.6rem;
+            font-weight: normal;
+        }
+
+        .linea-decorativa {
+            height: 2px;
+            max-width: 160px;
+            background-color: #b58d53;
+            margin: 0 auto;
+            border-bottom: 1px double #b58d53;
+        }
+
+        .contenido-texto p {
+            text-align: justify;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            color: #3b2c1e;
+        }
+
+        .frase-historica {
+            font-style: italic;
+            font-size: 1.3rem;
+            text-align: center;
+            color: #7a2222;
+            margin: 25px 0;
+            padding: 10px 0;
+            border-top: 1px dashed #b58d53;
+            border-bottom: 1px dashed #b58d53;
+        }
+
+        /* ==========================================
+           5. GALERÍA DE IMÁGENES BIOGRAFÍA
+           ========================================== */
+        .galeria-biografia {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px double rgba(181, 141, 83, 0.4);
+        }
+
+        .contenedor-im {
+            flex: 1;
+            text-align: center;
+            background: #ffffff;
+            padding: 10px;
+            border: 1px solid #dfd5be;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+            border-radius: 2px;
+        }
+
+        .img-galeria {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+            border: 1px solid #f0e9d7;
+            filter: sepia(0.15);
+        }
+
+        .pie-im {
+            font-size: 0.85rem;
+            color: #7a6855;
+            font-style: italic;
+            display: block;
+            margin-top: 8px;
+            line-height: 1.2;
+        }
+
+        /* ==========================================
+           6. BLOQUE DE APORTES INTERACTIVOS
+           ========================================== */
+        .subtitulo-epoca {
+            text-align: center;
+            color: #7a6855;
+            font-style: italic;
+            margin-top: -5px;
+            font-size: 0.95rem;
+        }
+
+        .botones-antiguos {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .botones-antiguos button {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px 15px;
+            font-family: 'Georgia', serif;
+            background-color: #ecdcb9;
+            border: 1px solid #b58d53;
+            color: #3b2c1e;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .botones-antiguos button:hover {
+            background-color: #dfceab;
+            color: #1b362a;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .botones-antiguos button.active {
+            background-color: #1b362a !important;
+            color: #ffffff !important;
+            border-color: #1b362a !important;
+            transform: translateY(0);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .caja-memoria {
+            background-color: #fdfaf2;
+            border-left: 4px solid #b58d53;
+            padding: 20px;
+            margin-top: 20px;
+            font-size: 1rem;
+            min-height: 120px;
+            border-radius: 0 4px 4px 0;
+            box-shadow: inset 0 0 8px rgba(0,0,0,0.02);
+        }
+
+        .contenido-faceta {
+            display: none !important;
+        }
+
+        .contenido-faceta.activa {
+            display: block !important;
+            animation: fadeInManuscrito 0.4s ease-in-out;
+        }
+
+        @keyframes fadeInManuscrito {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .caja-memoria h3, .caja-memoria h4 {
+            margin: 0 0 10px 0;
+            color: #7a2222;
+            font-weight: normal;
+        }
+
+        .caja-memoria h3 { font-size: 1.25rem; }
+        .caja-memoria h4 { font-size: 1.15rem; margin-top: 20px; font-weight: bold; }
+
+        .caja-memoria p {
+            margin: 0 0 15px 0;
+            text-align: justify;
+            color: #3b2c1e;
+        }
+
+        .caja-memoria ul {
+            margin: 0 0 20px 0;
+            padding-left: 20px;
+            color: #3b2c1e;
+        }
+
+        .caja-memoria ul li {
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+
+        .linea-intermedia {
+            height: 1px;
+            background-color: rgba(181, 141, 83, 0.3);
+            margin: 15px 0;
+        }
+
+        /* GALERÍAS INTERNAS */
+        .galeria-militar, .galeria-astronomo, .galeria-geografo, .galeria-botanico {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .cuadro-im-militar, .cuadro-im-astronomo, .cuadro-im-geografo, .cuadro-im-botanico {
+            flex: 1;
+            background: #ffffff;
+            padding: 6px;
+            border: 1px solid #dfd5be;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .cuadro-im-militar img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            display: block;
+            filter: sepia(0.1);
+        }
+
+        .cuadro-im-geografo img {
+            width: 100%;
+            max-height: 380px;
+            object-fit: contain;
+            display: block;
+            filter: sepia(0.1);
+            background-color: #faf6eb;
+        }
+
+        /* ESTILOS PARA LAS NUEVAS GALERÍAS DE BOTÁNICO */
+        .cuadro-im-botanico img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            display: block;
+            filter: sepia(0.05);
+            background-color: #faf6eb;
+        }
+
+        .cuadro-im-astronomo img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            display: block;
+            filter: sepia(0.1);
+        }
+
+        /* BLOQUES DE REFERENCIAS EN APORTES */
+        .bloque-referencias-aporte {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(181, 141, 83, 0.4);
+        }
+
+        .bloque-referencias-aporte h5 {
+            margin: 0 0 8px 0;
+            font-size: 0.95rem;
+            color: #7a2222;
+            font-weight: bold;
+            font-family: 'Georgia', serif;
+        }
+
+        .bloque-referencias-aporte p {
+            font-size: 0.85rem;
+            color: #5c4d3c;
+            line-height: 1.5;
+            text-align: justify;
+            margin-bottom: 8px;
+        }
+
+        .bloque-referencias-aporte a {
+            color: #1b362a;
+            text-decoration: underline;
+        }
+
+        .bloque-referencias-aporte a:hover {
+            color: #b58d53;
+        }
+
+        /* ==========================================
+           7. ESTILOS APARTADO MIEMBROS
+           ========================================== */
+        .lista-miembros {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 30px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .lista-miembros li {
+            background: #fdfbf7;
+            padding: 12px 15px;
+            border: 1px solid #eadecc;
+            border-left: 3px solid #1b362a;
+            font-size: 1rem;
+            color: #3b2c1e;
+        }
+
+        .lista-miembros li strong { color: #1b362a; }
+        .lista-miembros li span { color: #7a6855; font-family: monospace; }
+
+        .contenedor-im25 {
+            width: 100%;
+            background: #ffffff;
+            padding: 15px;
+            box-sizing: border-box;
+            border: 1px solid #dfd5be;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+        }
+
+        .img-grande-miembros {
+            width: 100%;
+            height: auto;
+            max-height: 480px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ==========================================
+           8. PIE DE PÁGINA
+           ========================================== */
+        .footer-antiguo {
+            text-align: center;
+            padding: 25px 15px;
+            background-color: #1b362a;
+            color: #e8dfc8;
+            font-size: 0.85rem;
+            border-top: 3px solid #b58d53;
+        }
+
+        /* ==========================================
+           9. RESPONSIVE DESIGN (MÓVILES)
+           ========================================== */
+        @media (max-width: 768px) {
+            body { padding-top: 135px; }
+            .contenedor-nav { flex-direction: column; gap: 10px; }
+            .logo-ud { max-height: 60px; }
+            .menu-apartados { gap: 12px; flex-wrap: wrap; justify-content: center; }
+            .menu-apartados li a { font-size: 0.85rem; }
+            .interfaz-referencia { flex-direction: column; text-align: center; }
+            .marco-polaroid { transform: rotate(-1deg); }
+            .img-personaje { width: 100%; max-width: 240px; }
+            .titulo-principal { font-size: 1.9rem; }
+            .btn-referencia { padding: 10px 5px; font-size: 0.78rem; flex: 1 1 calc(50% - 8px); }
+            .contenedor-pergamino { margin: 15px 10px; padding: 20px 15px; background-size: cover; }
+            .galeria-biografia { flex-direction: column; gap: 20px; }
+            
+            .botones-antiguos { 
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px; 
+            }
+            .botones-antiguos button {
+                padding: 10px 5px;
+                font-size: 0.85rem;
+                min-width: unset;
+            }
+            
+            .galeria-militar, .galeria-astronomo, .galeria-geografo, .galeria-botanico { grid-template-columns: 1fr; display: grid; gap: 15px; }
+            .lista-miembros { grid-template-columns: 1fr; }
+            .cuadro-im-geografo img, .cuadro-im-botanico img { max-height: 240px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="barra-superior">
+        <div class="contenedor-nav">
+            <div class="bloque-izquierdo">
+                <img src="logo-ud.png" alt="Logo Universidad Distrital" class="logo-ud">
+            </div>
+            <div class="bloque-derecho">
+                <ul class="menu-apartados">
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="#biografia">Biografía</a></li>
+                    <li><a href="#legado">Legado UD</a></li>
+                    <li><a href="#aportes">Aportes</a></li>
+                    <li><a href="#miembros">Miembros</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="portada-vintage">
+        <div class="capa-filtro">
+            <div class="interfaz-referencia">
+                
+                <div class="columna-foto">
+                    <div class="marco-polaroid">
+                        <div class="sello-lacre"></div>
+                        <img src="caldas.jpg" alt="Francisco José de Caldas" class="img-personaje">
+                    </div>
+                </div>
+                
+                <div class="columna-texto">
+                    <span class="subtitulo-tag">CÁTEDRA FRANCISCO JOSÉ DE CALDAS</span>
+                    <h1 class="titulo-principal">Portafolio: El legado de Sabio Caldas</h1>
+                    <p class="subtitulo-opcional">Documento Digital • Portafolio Académico</p>
+                    
+                    <div class="bloque-cita">
+                        <p>Francisco José de Caldas fue una de las mentes más brillantes de nuestra historia. Su vida marcó un momento clave: la transición entre el mundo colonial y el nacimiento de Colombia como una república libre e independiente, ya que puso todo su conocimiento científico e ingenieril al servicio de la libertad de nuestro país.
+
+Hoy es recordado con orgullo como el "Padre de la Ingeniería en Colombia". Su pasión por investigar y su mente inquieta lo llevaron a realizar grandes exploraciones, experimentar sin miedo y construir instrumentos científicos que, hasta el día de hoy, siguen inspirando la ciencia y la tecnología en nuestro país.</p>
+                    </div>
+                    
+                    <div class="acciones-portada">
+                        <a href="#biografia" class="btn-referencia">BIOGRAFÍA</a>
+                        <a href="#legado" class="btn-referencia">LEGADO UD</a>
+                        <a href="#aportes" class="btn-referencia">APORTES</a>
+                        <a href="#miembros" class="btn-referencia">MIEMBROS</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <main class="contenedor-pergamino">
+        
+        <section id="biografia" class="seccion-apartado">
+            <article class="pergamino-bloque">
+                <div class="encabezado-bloque">
+                    <h2>Biografía</h2>
+                    <div class="linea-decorativa"></div>
+                </div>
+                <div class="contenido-texto">
+                    <p>Francisco José de Caldas, nació en Popayán Colombia en 1768. A sus 16 años, desarrolló una afición por la ciencia impulsada por su fascinación por la geometría, matemática, la ciencia y el catedrático José Félix de Restrepo.  quien lo impulsó a pensar de forma lógica y a cuestionar las teorías tradicionales de la época. En 1778, concluyó sus estudios de la Trinidad y filosofía en el seminario de Popayán y fue enviado al colegio mayor Nuestra Señora del Rosario entre paréntesis Santa Fe de Bogotá), donde en en 1792, se graduó en derecho con la intención de alcanzar los títulos de licenciado y doctor, sin embargo, no continuo, sino que volvió a Popayán, y se convirtió en mercader, lo que lo lleva a realizar varios viajes en el camino e interesarse por los fenómenos de la naturaleza.
+Su interés por la investigación, especialmente de temas astrónomicos y de medición lo hizo destacar, pues en 1769, publicó un artículo sobre la medición de la altura del cerro del Guadalupe sobre nivel del océano. En 1797, durante su estancia en Timaná logró observar un eclipse total de con ayuda en un instrumento que el mismo construyó (cuarto de círculo), incluso en 1802, recibió un reconocimiento del varón Humble por sus trabajos. En 1806 José Celestino Mutis lo nombró director del observatorio astronómico donde comenzó a dirigir una publicación que buscaba difundir los conocimientos para mejorar la economía, gobierno y educación. Durante su vida Caldas fue precursor de la libertad de la República,  por lo que cuando la situación política del reino se complicó y estalló el grito de Independencia, Caldas no dudó en poner su conocimiento al servicio de la libertad. Se incorporó a las causas patriotas y, aunque tuvo desacuerdos con las políticas centralistas de Antonio Nariño que lo llevaron a vincularse al Congreso de las Provincias Unidas, asumió la vital tarea de organizar la primera Academia de Ingenieros Militares para estructurar un ejército profesional capaz de defender la Nueva Granada. Caldas era plenamente consciente de los riesgos; el ejército realista ya había advertido que todo aquel que defendiera la libertad correría el peligro de ser juzgado y condenado a muerte. Finalmente, durante la reconquista española liderada por Pablo Morillo, fue capturado por las fuerzas realistas y ejecutado (fusilado) en Bogotá en 1816, consolidándose el padre de la ingeniería colombiana.</p>
+                    
+                    <div class="galeria-biografia">
+                        <div class="contenedor-im">
+                            <img src="im1.jpg" alt="Ilustración Histórica 1" class="img-galeria">
+                            <span class="pie-im">Museo Sabio Caldas: Francisco José de Caldas</span>
+                        </div>
+                        <div class="contenedor-im">
+                            <img src="im2.jpg" alt="Ilustración Histórica 2" class="img-galeria">
+                            <span class="pie-im">Documento publicado sobre la altitud</span>
+                        </div>
+                        <div class="contenedor-im">
+                            <img src="im3.jpg" alt="Ilustración Histórica 3" class="img-galeria">
+                            <span class="pie-im">Observatorio astronómico</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section id="legado" class="seccion-apartado">
+            <article class="pergamino-bloque">
+                <div class="encabezado-bloque">
+                    <h2>Legado en la Universidad Distrital</h2>
+                    <div class="linea-decorativa"></div>
+                </div>
+                <div class="contenido-texto">
+                    <p>La Universidad Distrital Francisco José de Caldas adoptó con orgullo el nombre del Sabio al momento de su fundación en medio de una época de profundas divisiones políticas en el país (siendo elegido por los conservadores), el nombre de Caldas trascendió cualquier debate político para convertirse en el verdadero pilar de nuestra identidad institucional ya que esta se basa en lo que más le apasionaba al Sabio: la investigación, una herramienta imprescindible para saber, crear y aportar soluciones reales a los problemas de nuestra sociedad.</p>
+                </div>
+            </article>
+        </section>
+
+        <section id="aportes" class="seccion-apartado">
+            <div class="pergamino-bloque aportes-seccion">
+                <div class="encabezado-bloque">
+                    <h2>Prototipos del Sabio Caldas</h2>
+                    <div class="linea-decorativa"></div>
+                </div>
+                <p class="subtitulo-epoca">Haz clic en las disciplinas para desplegar las memorias históricas:</p>
+                
+                <div class="botones-antiguos">
+                    <button class="btn-faceta active">Astronomía</button>
+                    <button class="btn-faceta">Geografía</button>
+                    <button class="btn-faceta">Botánica</button>
+                    <button class="btn-faceta">Militar</button>
+                </div>
+
+                <div class="caja-memoria">
+                    
+                    <div class="contenido-faceta activa">
+                        <h3>Cuarto de Círculo</h3>
+                        <p>El cuarto de círculo no fue como tal un invento original del Sabio Caldas, sino un instrumento que él mismo construyó de forma artesanal en Popayán. Para lograrlo, se guió de planos que encontró en los libros de los científicos españoles Jorge Juan y Santacilla. Con madera local, latón y unos lentes que adaptó para el anteojo, fabricó un aparato de 17 pulgadas de radio y un anteojo de cuatro palmos de largo.</p>
+                        <p>El 3 de diciembre de 1797 Viajó a la zona de Timaná (Huila) para la observación un eclipse de luna total. Durante la observación Caldas confesó que no tenía una péndola (un reloj astronómico de precisión), por lo que tuvo que usar un reloj de bolsillo común como "muestra de segundos". Para corregir los errores de tiempo de su reloj, midió la altura de las estrellas antes y después del eclipse, calculando matemáticamente el tiempo verdadero. Además, contó con el apoyo del Cura de Gigante, quien fue coobservador del fenómeno. A través de la inmersión y emersión de la Luna logró tomar datos impecables en una atmósfera completamente limpia. Caldas realizó este instrumento y experimento para corregir los mapas del país. En esa época, las cartas geográficas de la Nueva Granada eran terribles y los límites de las jurisdicciones (como los de Timaná y La Plata) estaban en disputa.</p>
+                        <p>Al registrar el eclipse astronómico y cruzarlo con la altura de las estrellas, Caldas logró definir con precisión matemática un punto bien conocido en longitud y latitud. Esas coordenadas reales de Timaná y Popayán se convirtieron en los primeros puntos fijos y verdaderos sobre los cuales empezó a diseñar y dibujar los primeros mapas modernos y científicos de nuestro territorio.</p>
+                        
+                        <div class="galeria-astronomo">
+                            <div class="cuadro-im-astronomo">
+                                <img src="im31.jpg" alt="Cuarto de círculo">
+                                <span class="pie-im">Museo Sabio Caldas: Cuarto de Círculo</span>
+                            </div>
+                            <div class="cuadro-im-astronomo">
+                                <img src="im32.jpg" alt="Pintura de Sabio Caldas">
+                                <span class="pie-im">Museo Sabio Caldas: Pintura de Sabio Caldas</span>
+                            </div>
+                            <div class="cuadro-im-astronomo">
+                                <img src="im33.jpg" alt="Carta geográfica">
+                                <span class="pie-im">Carta geográfica de la provincia de Popayán</span>
+                            </div>
+                        </div>
+
+                        <div class="linea-intermedia"></div>
+                        
+                        <h4>Implicaciones actuales</h4>
+                        <p>Hoy en día, las técnicas de posicionamiento astronómico manual del Sabio han sido sustituidas por redes de satélites globales (GPS) y telescopios computarizados automatizados de alta resolución. No obstante, sus rigurosos métodos de corrección de errores temporales sentaron las bases conceptuales de la observación astronómica y la geodesia en el territorio colombiano, demostrando la viabilidad de la investigación espacial autónoma en la región.</p>
+
+                        <div class="bloque-referencias-aporte">
+                            <h5>Referencias</h5>
+                            <p>Amaya, J. A., & Suárez, I. F. (2013). <em>Ojos en el cielo, pies en la Tierra. Mapas, libros e instrumentos en la vida del Sabio Caldas</em>. Museo Nacional de Colombia. <a href="http://www.museonacional.gov.co/Publicaciones/Expo_en_casa/Documents/CALDAS.WEB.pdf" target="_blank">http://www.museonacional.gov.co/Publicaciones/Expo_en_casa/Documents/CALDAS.WEB.pdf</a></p>
+                            <p>Museo Casa Natal del Sabio Caldas. (2026). <em>Exhibición permanente y archivo histórico de Francisco José de Caldas</em> [Exposición museográfica]. Popayán, Colombia. Visita realizada el 28 de mayo de 2026.</p>
+                        </div>
+                    </div>
+
+                    <div class="contenido-faceta">
+                        <h3>La invención del hipsómetro y la medición de alturas</h3>
+                        <p>Uno de los mayores retos de la época era medir la altitud de las montañas. Los barómetros de mercurio comunes eran extremadamente frágiles para las duras expediciones andinas y se rompían con facilidad. Alrededor de 1801, Caldas descubrió de forma independiente un principio físico clave: el punto de ebullición del agua depende directamente de la presión atmosférica, la cual disminuye a mayor altura. Con esto en mente, diseñó el hipsómetro, un aparato termométrico que permitía calcular la altitud exacta de un lugar midiendo simplemente la temperatura a la que hervía el agua. Gracias a este invento, pudo calcular con notable precisión la altura de pueblos, valles y picos desde Popayán hasta Quito.</p>
+                        
+                        <div class="galeria-geografo">
+                            <div class="cuadro-im-geografo">
+                                <img src="im41.jpg" alt="Hipsómetro">
+                                <span class="pie-im">Museo Sabio Caldas: Hipsómetro</span>
+                            </div>
+                        </div>
+
+                        <h4>Geografía de las plantas</h4>
+                        <p>Caldas observó que la vegetación de los Andes no se distribuía al azar, sino en franjas perfectas dictadas por la altitud y la temperatura. Aunque Alexander von Humboldt publicó primero ideas similares, Caldas había llegado de manera simultánea e independiente a las mismas conclusiones detallando la flora neogranadina. Diseñó perfiles topográficos transversales que ilustraban cómo cambiaban las especies vegetales a medida que se ascendía por la cordillera. Un ejemplo claro fue su estudio sobre la Cinchona (el árbol de la quina, vital contra la malaria), donde cartografió con precisión matemática los límites altitudinales exactos (mínimos y máximos) donde prosperaba esta planta.</p>
+
+                        <div class="galeria-geografo">
+                            <div class="cuadro-im-geografo">
+                                <img src="im42.jpg" alt="Perfil de los Andes">
+                                <span class="pie-im">Perfil de los Andes de Caldas</span>
+                            </div>
+                        </div>
+                        
+                        <div class="linea-intermedia"></div>
+                        
+                        <h4>Implicaciones actuales</h4>
+                        <p>La cartografía andina rudimentaria ha evolucionado hacia avanzados Sistemas de Información Geográfica (SIG), cartografía digital por drones y escaneo satelital. Sin embargo, los mapas originales de Caldas siguen vigentes como valiosos documentos de consulta histórico-geográfica para comprender la transformación del relieve, el retroceso de glaciares y la evolución en la delimitación de las fronteras departamentales de Colombia.</p>
+
+                        <div class="bloque-referencias-aporte">
+                            <h5>Referencias</h5>
+                            <p>Equipos y Laboratorio. (s. f.). El hipsómetro del sabio Caldas. https://www.equiposylaboratorio.com/portal/articulo-ampliado/el-hipsometro-del-sabio-caldas</p>
+                        </div>
+                    </div>
+
+                    <div class="contenido-faceta">
+                        <h3>Fitogeografía</h3>
+                        <p>Francisco José De Caldas desarrollo un método sistemático para representar la distribución de las plantas, de manera tridimensional.</p>
+                        <p>Sus expediciones rompían barreras geográficas.</p>
+                        <p>Le gustaba crear perfiles topográficos donde se evidenciara la elevación, la presión atmosférica e incluso, no contento con eso, ubicaba grupos de organismos relacionados por caracteristicas compartidas y ancestros comunes (taxones). Gran ejemplo de esto es el volcan Imbabura (Ecuador).</p>
+                        
+                        <div class="galeria-botanico">
+                            <div class="cuadro-im-botanico">
+                                <img src="im51.jpg" alt="Perfil Fitogeográfico 1">
+                                <span class="pie-im">Archivo Cartografico y de Estudios Geograficos del Centro Geografico del Ejercito</span>
+                            </div>
+                            <div class="cuadro-im-botanico">
+                                <img src="im52.jpg" alt="Perfil Fitogeográfico 2">
+                                <span class="pie-im">Archivo Cartografico y de Estudios Geograficos del Centro Geografico del Ejercito</span>
+                            </div>
+                            <div class="cuadro-im-botanico">
+                                <img src="im53.jpg" alt="Perfil Fitogeográfico 3">
+                                <span class="pie-im">Published in 1804 by Francisco Jose de Caldas; Biblioteca Ecuatoriana Aurelio Espinosa P€olit; in Gonzalez Suarez, 1907.</span>
+                            </div>
+                        </div>
+
+                        <p>Todas estas investigaciones no tenían un fin descriptivo únicamente, durante sus expediciones documentaba la flora para identificar las condiciones ambientales óptimas para el crecimiento de cultivos. Hizo algunas acuarelas de las plantas, provenientes del sur de Colombia y Ecuador.</p>
+
+                        <div class="galeria-botanico">
+                            <div class="cuadro-im-botanico">
+                                <img src="im54.jpg" alt="Amarroaboyo">
+                                <span class="pie-im">Amarroaboyo - Meriania nobilis</span>
+                            </div>
+                            <div class="cuadro-im-botanico">
+                                <img src="im55.jpg" alt="Pecosa">
+                                <span class="pie-im">Pecosa - Bomarea multiflora</span>
+                            </div>
+                            <div class="cuadro-im-botanico">
+                                <img src="im56.jpg" alt="Cariseco">
+                                <span class="pie-im">Cariseco - Bilia rosea.</span>
+                            </div>
+                        </div>
+
+                        <h3>Herbario de presión portátil</h3>
+                        <p>Sistema de prensas de madera y papel secante diseñados para conservar las propiedades de las plantas recolectadas en la Expedición Botánica mientras viajaba.</p>
+                        
+                        <div class="galeria-botanico" style="justify-content: center;">
+                            <div class="cuadro-im-botanico" style="max-width: 400px;">
+                                <img src="im57.jpg" alt="Herbario">
+                                <span class="pie-im">herbario</span>
+                            </div>
+                        </div>
+                        
+                        <div class="linea-intermedia"></div>
+                        
+                        <h4>Implicaciones actuales</h4>
+                        <p>Sus enfoques a como funcionan las leyes generales de la geografía a la aplicación humana sirvieron mucho para los grandes avances de la tecnología actual. Un ejemplo de ese avance son los sistemas de información geográfica (SIG), estos permiten superponer “capas” de datos para modelar y analizar información a una referencia espacial de la tierra multidimensional. Otro gran avance son los modelos digitales de elevación (DEM)</p>
+                        <p>Para aplicaciones de ingeniería civil (recordemos que francisco José de caldas fue precursor de la ingeniería civil en Colombia). permiten analizar y visualizar la altitud y la forma del terreno. Desde el uso de objetos “sencillos” como el Termómetro hipsométrico, permitieron estos grandes avances. Se estima que durante sus expediciones en ecuador recolecto la módica cantidad de 5000-6000 especímenes.</p>
+
+                        <div class="galeria-botanico">
+                            <div class="cuadro-im-botanico">
+                                <img src="im58.jpg" alt="Implicaciones Actuales 1">
+                            </div>
+                            <div class="cuadro-im-botanico">
+                                <img src="im59.jpg" alt="Implicaciones Actuales 2">
+                            </div>
+                        </div>
+
+                        <div class="bloque-referencias-aporte">
+                            <h5>Referencias</h5>
+                            <p>González‐Orozco, C. E., Ebach, M. C., & Varona, R. (2015). Francisco José de Caldas and the early development of plant geography. Journal of Biogeography, 42(11), 2023–2030. https://doi.org/10.1111/jbi.12586</p>
+                        </div>
+                    </div>
+
+                    <div class="contenido-faceta">
+                        <h3>Molino de percusión del Sabio Caldas</h3>
+                        <p>El molino de percusión fue uno de los inventos relacionados con los aportes militares de Francisco José de Caldas, también conocido como el “Sabio Caldas”. Este invento fue creado en la época de la independencia de Colombia, cuando el ejército patriota necesitaba recursos para poder enfrentarse a los españoles. Caldas utilizó sus conocimientos de ingeniería y mecánica para ayudar en la fabricación de pólvora, que era muy importante para las armas y los cañones usados en la guerra.</p>
+                        <p>El funcionamiento del molino de percusión consistía en triturar y mezclalar materiales mediante golpes constantes. La máquina tenía un mecanismo que movía unas piezas pesadas que golpeaban los componentes de la pólvora, como el carbón, el azufre y el salitre. Gracias a esto, la mezcla quedaba más fina y uniforme, haciendo que la pólvora funcionara mejor.</p>
+                        <p>Este invento fue importante porque en esa época no era fácil conseguir armamento ni materiales militares. Por eso, crear herramientas que ayudaran a producir pólvora era una gran ventaja para el ejército independentista. Además, el molino permitió hacer este trabajo de manera un poco más rápida que manualmente, aunque seguía siendo un proceso peligroso por los materiales inflamables que se utilizaban.</p>
+                        <p>También se puede decir que este invento demuestra cómo el Sabio Caldas no solamente se dedicaba a la ciencia teórica, sino que también buscaba soluciones prácticas para los problemas del momento. Sus conocimientos ayudaron tanto en áreas científicas como en temas militares y estratégicos durante la independencia.</p>
+
+                        <div class="galeria-militar">
+                            <div class="cuadro-im-militar">
+                                <img src="im21.jpg" alt="Molino de percusión 1">
+                                <span class="pie-im">Museo Sabio Caldas: Rueda Hidráulica</span>
+                            </div>
+                            <div class="cuadro-im-militar">
+                                <img src="im22.jpg" alt="Molino de percusión 2">
+                                <span class="pie-im">Museo Sabio Caldas: Molino de pólvora</span>
+                            </div>
+                            <div class="cuadro-im-militar">
+                                <img src="im23.jpg" alt="Molino de percusión 3">
+                                <span class="pie-im">Museo Sabio Caldas: Barriles por dentro</span>
+                            </div>
+                            <div class="cuadro-im-militar">
+                                <img src="im24.jpg" alt="Molino de percusión 4">
+                                <span class="pie-im">Museo Sabio Caldas: Componentes de pólvora</span>
+                            </div>
+                        </div>
+                         <h4>Escuela militar, fusiles y telégrafo</h4>
+                        <p>En 1814 cuando el Coronel Francisco José de Caldas inaugura la Escuela de Ingenieros en Rionegro Antioquia, en parte impulsado por su deseo de lograr la libertad de la república, ya que haciendo uso de la ciencia buscaba formar jóvenes con conocimientos en arquitectura militar, artillería, etc, con el objetivo de que defendieran al territorio y fueran parte del ejército libertador. Francisco José de Caldas participó en al creación de fusiles para la defensa de nueva Granada, siendo su aporte más importante fue la creación de un taladro para la parte interior del fusil.</p>
+
+                        <div class="galeria-militar">
+                            <div class="cuadro-im-militar">
+                                <img src="im61.jpg" alt="Escuela de Ingenieros y armamento">
+                                <span class="pie-im">Planos e infraestructura de defensa militar</span>
+                            </div>
+                            <div class="cuadro-im-militar">
+                                <img src="im62.jpg" alt="Maquinaria y taladro de fusil">
+                                <span class="pie-im">Diseño del taladro interior para fusiles</span>
+                            </div>
+                        </div>
+
+                        <p>Para proteger la retaguardia de Bufú, Francisco José de Caldas diseñó un Telégrafo, una fortificación militar estratégica que combinaba un sistema de comunicación óptica con defensas tácticas en el terreno. El fuerte utilizaba pozos con trampas camufladas y trincheras protegidas con madera para frenar los ataques sorpresa, permitiendo a la artillería republicana detener el avance enemigo mientras el telégrafo transmitía señales visuales de alerta a través de las montañas.</p>
+
+                        <div class="galeria-militar">
+                            <div class="cuadro-im-militar" style="max-width: 50%; margin: 0 auto;">
+                                <img src="im63.jpg" alt="Fortificación y Telégrafo de Bufú">
+                                <span class="pie-im">Sistema de comunicación óptica y defensas en Bufú</span>
+                            </div>
+                        </div>
+
+                        <div class="linea-intermedia"></div>
+
+                        <h4>Implicaciones actuales</h4>
+                        <p>La visión de Caldas al fundar la Escuela de Ingenieros sentó los pilares fundamentales para la educación en ingeniería civil y militar en el país. Su enfoque estratégico y la optimización de recursos locales demostraron la importancia de la autonomía tecnológica y la infraestructura defensiva en la consolidación del Estado de la Nueva Granada.</p>
+
+                        <div class="linea-intermedia"></div>
+                        
+                        <h4>Implicaciones actuales</h4>
+                        <p>Actualmente, los molinos de percusión ya no se usan de la misma manera, porque fueron reemplazados por máquinas industriales mucho más modernas y seguras. Sin embargo, siguen siendo importantes históricamente porque muestran algunos de los primeros avances de ingeniería en Colombia y el aporte que hizo el Sabio Caldas al país.</p>
+                        
+                        <div class="bloque-referencias-aporte">
+                            <h5>Referencias</h5>
+                            <p>Banco de la República. (s.f.). <em>Francisco José de Caldas</em>. Enciclopedia Banrepcultural. <a href="https://enciclopedia.banrepcultural.org/index.php/Francisco_Jos%C3%A9_de_Caldas" target="_blank">https://enciclopedia.banrepcultural.org/index.php/Francisco_Jos%C3%A9_de_Caldas</a></p>
+                            <p>Museo Casa Natal del Sabio Caldas. (2026). <em>Exhibición permanente y archivo histórico de Francisco José de Caldas</em> [Exposición museográfica]. Popayán, Colombia. Visita realizada el 28 de mayo de 2026.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="miembros" class="seccion-apartado">
+            <article class="pergamino-bloque">
+                <div class="encabezado-bloque">
+                    <h2>Miembros</h2>
+                    <div class="linea-decorativa"></div>
+                </div>
+                <div class="contenido-miembros">
+                    <ul class="lista-miembros">
+                        <li><strong>Sara Hernández Rojas</strong> — <span>20261005061</span></li>
+                        <li><strong>Samuel Lorenzo Giraldo García</strong> — <span>20261005063</span></li>
+                        <li><strong>Joshua Samuel Torres Velandia</strong> — <span>20261005068</span></li>
+                        <li><strong>Joel Esteban Bolaños Rueda</strong> — <span>20261005110</span></li>
+                    </ul>
+                    
+                    <div class="contenedor-im25">
+                        <img src="im25.jpg" alt="Imagen del Equipo - Proyecto" class="img-grande-miembros">
+                    </div>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <footer class="footer-antiguo">
+        <p>Cátedra Francisco José de Caldas • Universidad Distrital — Facultad de Ingeniería</p>
+    </footer>
+
+    <!-- SCRIPT DE CONTROL INYECTADO -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const botones = document.querySelectorAll(".btn-faceta");
+            const cajas = document.querySelectorAll(".contenido-faceta");
+
+            if (botones.length === 0 || cajas.length === 0) {
+                console.error("Error crítico: Elementos de interfaz ausentes.");
+                return;
+            }
+
+            botones.forEach((boton, indice) => {
+                boton.addEventListener("click", function(e) {
+                    e.preventDefault();
+
+                    // 1. Limpiar clases activas en todos los elementos
+                    botones.forEach(b => b.classList.remove("active"));
+                    cajas.forEach(c => c.classList.remove("activa"));
+
+                    // 2. Asignar estado activo al seleccionado actual
+                    this.classList.add("active");
+                    if (cajas[indice]) {
+                        cajas[indice].classList.add("activa");
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
